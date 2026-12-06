@@ -56,7 +56,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="hu">
-      <body>
+      {/* suppressHydrationWarning: böngészőbővítmények (pl. ColorZilla) attribútumokat adnak a <body>-hoz */}
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -6,12 +6,14 @@ import { Clock } from 'lucide-react';
 interface BlogCardProps {
   post: WPPost;
   index: number;
+  /** A lista aktuális oldala – a „Vissza” gomb ide tér majd vissza */
+  page?: number;
 }
 
-export function BlogCard({ post, index }: BlogCardProps) {
+export function BlogCard({ post, index, page }: BlogCardProps) {
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={page && page > 1 ? `/blog/${post.slug}?page=${page}` : `/blog/${post.slug}`}
       className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
       style={{
         animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,

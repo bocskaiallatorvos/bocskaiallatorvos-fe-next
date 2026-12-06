@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Tag } from "lucide-react";
 import { getServiceBySlug, getServices, SITE_NAME, stripHtml } from "@/lib/cms";
+import BackToListLink from "@/components/BackToListLink";
 import { buildMetadata } from "@/lib/seo";
 
 export const revalidate = 600;
@@ -49,13 +50,13 @@ export default async function ServiceDetailPage({ params }: { params: Params }) 
       <div className="min-h-screen">
         <header className="bg-white shadow-sm sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 mt-6">
-            <Link
-              href="/szolgaltatasok"
+            <BackToListLink
+              basePath="/szolgaltatasok"
               className="inline-flex items-center gap-2 text-brandButton hover:text-brandButtonHover transition-colors font-medium"
             >
               <ArrowLeft className="w-5 h-5" />
               Vissza a szolgáltatásokhoz
-            </Link>
+            </BackToListLink>
           </div>
         </header>
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import BackToListLink from "@/components/BackToListLink";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import {
   getBlogPostBySlug,
@@ -87,13 +87,13 @@ export default async function BlogDetail({ params }: { params: Params }) {
         />
 
         <footer className="mt-16 pt-8 border-t border-gray-200">
-          <Link
-            href="/blog"
+          <BackToListLink
+            basePath="/blog"
             className="inline-flex items-center gap-2 px-6 py-3 bg-brandButton text-white rounded-xl hover:bg-brandButtonHover transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
           >
             <ArrowLeft className="w-4 h-4" />
             Vissza a blogokhoz
-          </Link>
+          </BackToListLink>
         </footer>
       </article>
     </section>

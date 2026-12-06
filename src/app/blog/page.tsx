@@ -42,7 +42,12 @@ export default async function BlogList({
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               {items.map((post, index) => (
-                <BlogCard key={post.id} post={post} index={index} />
+                <BlogCard
+                  key={post.id}
+                  post={post}
+                  index={index}
+                  page={currentPage}
+                />
               ))}
             </div>
 

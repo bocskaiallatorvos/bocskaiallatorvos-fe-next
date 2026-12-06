@@ -3,12 +3,18 @@ import type { Service } from '@/lib/cms/types';
 
 interface ServiceCardProps {
   service: Service;
+  /** A lista aktuális oldala – a „Vissza” gomb ide tér majd vissza */
+  page?: number;
 }
 
-export default function ServiceCard({ service }: ServiceCardProps) {
+export default function ServiceCard({ service, page }: ServiceCardProps) {
   return (
     <Link
-      href={`/szolgaltatasok/${service.slug}`}
+      href={
+        page && page > 1
+          ? `/szolgaltatasok/${service.slug}?page=${page}`
+          : `/szolgaltatasok/${service.slug}`
+      }
       className="block h-full"
     >
       <article className="group relative flex flex-col bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer h-full">
