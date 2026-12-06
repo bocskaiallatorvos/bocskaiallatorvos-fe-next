@@ -29,8 +29,12 @@ export default function AboutHome({ aboutPages, heroImage }: AboutHomeProps) {
                     <div>
                         {aboutPages.map((page) => {
                             const replacedContent = page.content.rendered
-                                .replace(/<p>/g, '<p class="text-base text-brandColor leading-relaxed mb-6">')
-                            /*.replace(/<span>/g,'<span class="text-lg text-gray-800 mb-6">')*/;
+                                // A WordPress a bekezdésekre osztályt tesz (pl. class="wp-block-paragraph"),
+                                // ezért az attribútumokat lecseréljük a saját stílusra
+                                .replace(
+                                    /<p(\s[^>]*)?>/g,
+                                    '<p class="text-base text-brandColor leading-relaxed mb-6">',
+                                );
 
                             return (
                                 <div key={page.slug} className='mb-6'>
