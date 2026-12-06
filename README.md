@@ -47,6 +47,12 @@ Az oldalak **Server Component**-ek, amelyek közvetlenül a `@/lib/cms` függvé
 tehát nem kell újra buildelni. A böngésző soha nem hívja közvetlenül a WordPress API-t;
 az egyetlen kivétel a kapcsolati űrlap, ami a saját `/api/contact` végponton megy át.
 
+**Azonnali frissítés:** a WordPress mentéskor meghívhatja a `POST /api/revalidate` végpontot
+(`Authorization: Bearer <REVALIDATE_SECRET>` fejléccel), ami azonnal érvényteleníti a CMS-gyorsítótárat –
+így nem kell megvárni a 10 percet, és build hook sem szükséges. A titkos kulcsot a `REVALIDATE_SECRET`
+környezeti változóban kell megadni. Opcionális törzs: `{"tags":["posts"]}` (érvényes: `cms`, `pages`,
+`posts`, `partners`, `galleries`, `prices`, `media`).
+
 Ha a WordPress a build vagy a frissítés pillanatában nem érhető el, a rendszer a
 `src/data/cms-cache.fallback.json` tartalmát használja. Frissítése:
 
