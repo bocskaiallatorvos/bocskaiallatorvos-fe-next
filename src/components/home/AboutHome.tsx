@@ -43,6 +43,8 @@ export default function AboutHome({ aboutPages, heroImage }: AboutHomeProps) {
                                         dangerouslySetInnerHTML={{ __html: page.title.rendered }}
                                     />
                                     <div
+                                        // Az utolsó bekezdésnek nincs alsó margója (pl. a zöld idézetdobozban)
+                                        className="[&_p:last-child]:mb-0"
                                         dangerouslySetInnerHTML={{ __html: replacedContent }}
                                     />
                                 </div>
